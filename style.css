@@ -453,7 +453,7 @@ font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida San
     grid-template-columns: 1fr;
     gap: 70px;
     position: relative;
-    background:#eee;
+    background:#597ad2;
     margin: 0 100px;
     z-index: -2;
     overflow: hidden;
