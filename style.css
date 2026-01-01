@@ -12,7 +12,7 @@ body{
 /*  start of coustoms */
 
 :root{
-    --colorgrey-:#eee;
+    --colorgrey-:#f8f8f8;
     --colororange-:#e39b44;
     --colorblack-:black;
     --colordefblack-:black;
@@ -20,17 +20,25 @@ body{
     --colordef-:white;
     --coloroklch-:#0f4bba;
     --colorwhite-:white;
+    --deviceSecColo-:rgb(244, 244, 244);
+    --deviceH4-:black;
+    --productAndRecenSection-:#ffff;
 
 
 }
 .dartAndlight{
-    --colorgrey-:rgba(0, 0, 0, 0.824);
+    --productAndRecenSection-:#111111;
+    --colorgrey-:rgba(0, 0, 0, 0.919);
     --colororange-:#e39b44;
     --colorblack-:white;
     --colorcrimson-:crimson;
     --colorcrimson-:crimson;
     --coloroklch-:#042df8;
     --colorwhite-:rgb(0, 0, 0);
+    --deviceSecColo-:rgba(0, 0, 0, 0.997);
+     --deviceH4-:rgb(255, 111, 0);
+
+
 }
 .moon :last-child{
     display: none;
@@ -46,9 +54,9 @@ body{
 .dartAndlight .moon :last-child {
     display: block;
 }
-.dartAndlight .logo img{
+/* .dartAndlight .logo img{
     display: none;
-}
+} */
 .moon{
     background-color:var(--colorwhite-);
     width: 50px;
@@ -59,6 +67,9 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.cyellow{
+    color: yellow;
 }
  .open{
    left: 0;
@@ -146,7 +157,7 @@ color: white;
 .header .logo {
     
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     color:#0f4bba ;
@@ -324,9 +335,16 @@ color: white;
  }
  .introduction .welcoming h1{
  color: white;
+ background-color: transparent;
+ backdrop-filter: blur(10px);
   font-weight:900;
  font-size: xx-large;
  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+ height: 80px;
+ align-items: center;
+ 
+ align-content: center;
+ 
  }
  .introduction .welcoming p{
  align-items: center;
@@ -447,6 +465,9 @@ font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida San
  /* end of introduction styles */
 /* expectations */
 
+.expectations{
+    margin-bottom: 40px;
+}
 .e-continer{
     padding: 30px 80px;
     display: grid;
@@ -549,13 +570,13 @@ right: 0;
 top: 0;
  }
  .products{
-    padding: 30px 30px 0 30px;
-    min-height: 700px;
-        background-color:var(--colorwhite-);
-        min-width: 100%;
-        border-bottom-width: 32px ;
-        border-bottom-style:groove;
-        border-bottom-color: #2261d7;
+    display: grid;
+  background-color:var(--productAndRecenSection-);
+    border-bottom-width: 32px ;
+    border-bottom-style:groove;
+    border-bottom-color: #2261d7;
+    padding: 0 100px;
+    overflow-x: hidden;
        
      
 
@@ -563,17 +584,92 @@ top: 0;
  }
  .products .recently{
    display: grid;
-   grid-template-columns: 1fr;
+  background-color:var(--productAndRecenSection-);
+  border-radius: 15px;
+   grid-template-columns: repeat(3,1fr);
    gap: 2em 2em;
-   margin:  0 100px;
-   
-
-
-
+   padding: 30px 10px;
+   background-color: var(--);
+  
+ 
+ 
+ }
+ .h2-anim{
+width: fit-content;  
+display: flex;
+justify-content: center;
+align-items: center; 
+margin: 0 auto; 
  }
  .products h2{
-    padding: 10px 0;
-    color: var(--colorblack-);
+    margin-top: 10px;
+    padding-right:  10px;
+    border-right: 2px solid black;
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: 900;
+    font-size: 3rem;
+   
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    animation: 
+    blinnk  1s step-end infinite ,
+    typing 3s steps(19) forwards infinite alternate  ;
+    
+    margin: 0 auto;
+ } 
+ /* .anim{
+   
+    animation: 
+    blinnk  1s step-end infinite ,
+    typing 2s steps(15) forwards;
+    margin: 0 auto;
+ }  */
+ /* two animations to make the typewritter animation
+ 1-blinking=> to simulate the blink of the cursor
+ -first make a border right for the block
+ -sets it color to black 
+ the goal is to make it blink by useing animation that changes its color to transparent
+ @keyframes blinking {
+from{
+  border-color: black ;
+  }
+  to{
+    border-color: transparent;
+  }
+2-show the text after "cursor moves"
+-the widyh of the text should only fit the content
+-overflow hidden is essential
+-white space no wrap is also critical because of thelimited width 
+ @keyframes typing {
+  
+    from{
+       width: 0;
+    }to{
+        width: 100%;
+    }
+    
+    
+ }
+ */
+ @keyframes blinnk {
+  
+    50%{
+     border-color: transparent;
+    }
+    
+ }
+ @keyframes typing {
+  
+    from{
+       width: 0;
+    }to{
+        width: 100%;
+    }
+    
+    
+ }
+ .products h4{
+    color:var(--deviceH4-);
     font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
  }
  .products h3{
@@ -584,6 +680,8 @@ top: 0;
 .products .recently .device .img img{
 width: 278px;
 height: 183px;
+border-top-right-radius: 20px;
+border-top-left-radius: 20px;
 }
  /* .products .recently .laptops,
   .products .recently .printers,
@@ -600,14 +698,15 @@ height: 183px;
  .products .recently .device{
     padding: 15px 20px;
     display: grid;
-    grid-template-columns: .5fr 1fr;
+    grid-template-columns: 1fr;
     /* border-radius: 10px ; */
-    background-color: var(--colordef-);
+    background-color: var(--deviceSecColo-);
     position: relative;
-    overflow: hidden;
-    max-height: 320px;
+    /* overflow: hidden; */
+  
     transition: .4s ease-in;
-    
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
     /* z-index: 488; */
 
  }
@@ -616,7 +715,7 @@ height: 183px;
     position: absolute;
     width: 100%;
     height: 10px;
-    background-color: black;
+    background-color: var(--deviceH4-);
     left: 0;
     bottom: 0;
     animation: underline ,41s  linear;
@@ -640,7 +739,7 @@ height: 183px;
     /* z-index: 488; */
 
  }
- .products .recently .laptops .device .info{
+ /* .products .recently .laptops .device .info{
   position: absolute;
   background-color: rgb(254, 254, 254);
   color: rgb(0, 0, 0);
@@ -649,15 +748,19 @@ height: 183px;
   padding: 10px;
   border-radius: 7px;
   /* z-index: -77; */
-  transition: .6s ease-in-out;
+  /* transition: .6s ease-in-out;
 
- }
- .products .recently.laptops .info img{
+ } */
+ /* .products .recently.laptops .info img{
     width: 50px;
     height: 50px;
- }
+ } */
  .products .recently  .device .text{
    align-content: center;
+
+ }
+ .products .recently  .device .text a{
+   color: var(--deviceH4-);
 
  }
  .products .recently  .device h4{
@@ -671,6 +774,7 @@ height: 183px;
     font-size: smaller;
     color: #4a4a4a;
  }
+ /* }
 .products .recently .readAndBuy{
     display: flex;
     flex-direction: row;
@@ -688,7 +792,7 @@ height: 183px;
  padding: 4px 6px;
  border: 1px solid var(--colorwhite-);
  border-radius: 5px;
-}
+} */
 
 
 /* moble styles */
